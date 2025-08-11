@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: selar-api-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn main:app --bind 0.0.0.0:$PORT
+    envVars:
+      - key: SELAR_API_KEY
+        sync: false
